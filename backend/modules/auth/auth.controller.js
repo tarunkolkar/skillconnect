@@ -4,7 +4,6 @@ import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import pool from '../../config/db.js';
 import { success, error } from '../../utils/apiResponse.js';
-import { sendEmail } from '../../services/email.service.js'; // Create this file later
 
 const signTokens = (user) => {
   const accessToken = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
