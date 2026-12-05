@@ -60,6 +60,8 @@ The root `Dockerfile` packages the Node API and frontend into one web service. `
    - `DB_USER` = MySQL username
    - `DB_PASSWORD` = MySQL password
    - `DB_NAME` = MySQL database name
+   - `DB_TLS_CA_B64` = base64-encoded contents of the MySQL service's `/var/lib/mysql/ca.pem`
+   - `DB_TLS_SERVER_NAME` = common name on `/var/lib/mysql/server-cert.pem`
    - `JWT_SECRET` and `JWT_REFRESH_SECRET` = separate random secrets, each at least 32 characters
    - `JWT_EXPIRES_IN` = `15m`
    - `JWT_REFRESH_EXPIRES_IN` = `30d`
@@ -68,7 +70,7 @@ The root `Dockerfile` packages the Node API and frontend into one web service. `
 5. Import `database/skillconnect.sql` into the Railway MySQL service using Railway's database connection details. Do not expose database credentials in frontend files or commit them to the repository.
 6. Generate a Railway public domain for the web service, then open its `/api/health` URL to verify the API is healthy.
 
-The frontend sends API requests to the same origin (`/api`), so the Railway domain serves both the website and API.
+The backend verifies the MySQL TLS certificate against `DB_TLS_CA_B64` and uses `DB_TLS_SERVER_NAME` for server-name verification. The frontend sends API requests to the same origin (`/api`), so the Railway domain serves both the website and API.
 
 ## Build the Windows desktop installer
 
