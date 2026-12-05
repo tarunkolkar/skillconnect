@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Docker: Build & Up",
+      "type": "shell",
+      "command": "docker-compose up --build -d",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Docker: Down",
+      "type": "shell",
+      "command": "docker-compose down",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Logs Backend",
+      "type": "shell",
+      "command": "docker logs -f skillconnect_backend",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Install Local Dependencies",
+      "type": "shell",
+      "command": "cd backend && npm install",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "DB: Hard Reset (Wipe & Restart)",
+      "type": "shell",
+      "command": "docker-compose down -v && docker-compose up -d db",
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "WARNING: Deletes existing database volume data and re-runs SQL migration schema."
+    }
+  ]
+}

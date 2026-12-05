@@ -1,0 +1,123 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillConnect | Learn Together. Teach Together. Grow Together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.css"> <!-- Icons -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <div data-component="navbar"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge"><i data-lucide="sparkles"></i> Peer-to-Peer Learning Community</span>
+          <h1>Learn Together.<br>Teach Together.<br><span class="text-primary">Grow Together.</span></h1>
+          <p class="lead">Discover new skills, share your knowledge, and connect with people passionate about learning. No degrees required — just experience and willingness.</p>
+          <div class="hero-actions">
+            <a href="/register.html?mode=learn" class="btn btn-primary btn-lg"><i data-lucide="book-open"></i> I Want to Learn</a>
+            <a href="/register.html?mode=teach" class="btn btn-outline btn-lg"><i data-lucide="presentation"></i> I Want to Teach</a>
+          </div>
+          <div class="hero-trust">
+            <div class="stat"><strong>2,450+</strong> Active Members</div>
+            <div class="stat"><strong>1,200+</strong> Skills Shared</div>
+            <div class="stat"><strong>5,800+</strong> Sessions Completed</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-card"><i data-lucide="code" class="icon-lg"></i><h3>Web Dev</h3></div>
+          <div class="visual-card"><i data-lucide="palette" class="icon-lg"></i><h3>Design</h3></div>
+          <div class="visual-card"><i data-lucide="camera" class="icon-lg"></i><h3>Photo</h3></div>
+          <div class="visual-card"><i data-lucide="music" class="icon-lg"></i><h3>Music</h3></div>
+          <div class="visual-card center"><i data-lucide="users" class="icon-xl"></i><span>Exchange</span></div>
+          <div class="visual-card"><i data-lucide="chef-hat" class="icon-lg"></i><h3>Cooking</h3></div>
+          <div class="visual-card"><i data-lucide="dumbbell" class="icon-lg"></i><h3>Fitness</h3></div>
+          <div class="visual-card"><i data-lucide="languages" class="icon-lg"></i><h3>Languages</h3></div>
+          <div class="visual-card"><i data-lucide="briefcase" class="icon-lg"></i><h3>Business</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="section search-section">
+      <div class="container">
+        <form class="search-panel" id="homeSearch">
+          <div class="input-group"><label>What do you want to learn?</label><input type="text" placeholder="e.g., Python, Guitar, Spanish..." name="q"></div>
+          <div class="input-group"><label>Category</label><select name="category"><option value="">All Categories</option></select></div>
+          <div class="input-group"><label>Mode</label><select name="mode"><option value="">Any</option><option value="online">Online</option><option value="offline">Offline</option></select></div>
+          <button type="submit" class="btn btn-primary"><i data-lucide="search"></i> Explore Skills</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section bg-muted">
+      <div class="container">
+        <header class="section-head"><h2>How SkillConnect Works</h2><p>Three simple steps to start your journey</p></header>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-num">1</div><i data-lucide="user-plus" class="step-icon"></i><h3>Join & Build Profile</h3><p>Sign up free. List skills you can teach and skills you want to learn. Add your availability.</p></article>
+          <article class="step-card"><div class="step-num">2</div><i data-lucide="search" class="step-icon"></i><h3>Find Your Match</h3><p>Browse teachers or learners. Filter by skill, location, language, level. Use Smart Match for exchanges.</p></article>
+          <article class="step-card"><div class="step-num">3</div><i data-lucide="calendar-check" class="step-icon"></i><h3>Learn & Exchange</h3><p>Send requests, schedule sessions, meet online/offline. Rate each other. Earn badges. Grow together.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head"><h2>Popular Skill Categories</h2><a href="/pages.html?view=explore" class="text-link">View All <i data-lucide="chevron-right"></i></a></header>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- SKILL EXCHANGE HIGHLIGHT -->
+    <section class="section bg-primary text-white">
+      <div class="container exchange-hero">
+        <div>
+          <span class="badge badge-light"><i data-lucide="repeat-2"></i> Unique Feature</span>
+          <h2>Skill Exchange: Teach 1, Learn 1</h2>
+          <p>No money? No problem. Find someone who wants what you teach and teaches what you want. Swap knowledge freely.</p>
+          <a href="/pages.html?view=exchange" class="btn btn-light btn-lg">Try Skill Exchange</a>
+        </div>
+        <div class="exchange-visual">
+          <div class="user-a"><i data-lucide="code"></i><span>Teaches Python</span></div>
+          <i data-lucide="arrow-right-left" class="swap-arrow"></i>
+          <div class="user-b"><i data-lucide="palette"></i><span>Teaches Design</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+      <div class="container text-center">
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Join thousands of learners and teachers growing together every day.</p>
+        <a href="/register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="/index.html" class="logo"><span>SkillConnect</span></a>
+      <p>Learn together. Teach together. Grow together.</p>
+      <nav aria-label="Footer navigation">
+        <a href="/pages.html?view=explore">Explore skills</a>
+        <a href="/pages.html?view=community">Community</a>
+        <a href="/register.html">Join free</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

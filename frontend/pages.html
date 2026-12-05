@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-page="directory">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7faf8">
+  <title>Explore | SkillConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <div data-component="navbar"></div>
+  <main class="directory-page">
+    <section class="directory-hero">
+      <div class="container">
+        <a class="back-link" href="/index.html">← Back to home</a>
+        <p class="eyebrow" id="pageEyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1 id="pageTitle">Discover something new</h1>
+        <p class="directory-intro" id="pageDescription"></p>
+      </div>
+    </section>
+    <section class="container directory-content">
+      <form class="directory-search" id="directorySearch" role="search">
+        <label class="search-input">
+          <span class="visually-hidden">Search skills and people</span>
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input type="search" name="q" id="directoryQuery" placeholder="Search skills, people, or interests">
+        </label>
+        <label class="filter-select">
+          <span class="visually-hidden">Filter by category</span>
+          <select name="category" id="directoryCategory">
+            <option value="">All categories</option>
+            <option>Technology</option>
+            <option>Design</option>
+            <option>Languages</option>
+            <option>Music</option>
+            <option>Business</option>
+            <option>Wellness</option>
+            <option>Food</option>
+          </select>
+        </label>
+        <label class="filter-select">
+          <span class="visually-hidden">Filter by learning mode</span>
+          <select name="mode" id="directoryMode">
+            <option value="">Any format</option>
+            <option value="Online">Online</option>
+            <option value="In person">In person</option>
+            <option value="Flexible">Flexible</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="directory-heading">
+        <div>
+          <h2 id="resultsTitle">Popular right now</h2>
+          <p id="resultsCount" class="text-muted"></p>
+        </div>
+        <a href="/register.html" class="text-link">Share a skill <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="directory-grid" id="directoryResults" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h2>No matches just yet</h2>
+        <p>Try a different search or browse all available options.</p>
+        <button class="btn btn-outline" type="button" id="clearSearch">Clear search</button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="/index.html" class="logo"><span>SkillConnect</span></a>
+      <p>Good things grow when knowledge is shared.</p>
+      <a href="/register.html" class="text-link">Join the community →</a>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

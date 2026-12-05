@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | SkillConnect</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body id="dashboard">
+  <div data-component="navbar"></div>
+
+  <main class="dashboard-layout">
+    <!-- SIDEBAR STEP NAVIGATION -->
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">📊 Overview</a>
+        <a href="pages.html?view=exchange" class="nav-item">🔄 Skill Exchange Hub</a>
+        <a href="pages.html?view=explore" class="nav-item">🔍 Find More Skills</a>
+        <button data-logout class="nav-item danger text-left w-100 mt-3">🚪 Logout</button>
+      </nav>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <h1>Welcome Back, Learner!</h1>
+        <a href="pages.html?view=explore" class="btn btn-primary">+ Learn a New Skill</a>
+      </header>
+
+      <div class="stats-grid">
+      <a class="stat-card" href="pages.html?view=explore">
+        <div><strong>2</strong><span>Active Learnings</span></div>
+      </a>
+      <a class="stat-card" href="pages.html?view=teachers">
+        <div><strong>1</strong><span>Skills Teaching</span></div>
+      </a>
+      </div>
+
+      <div class="card p-2 mt-3">
+        <h2>Your Next Scheduled Session</h2>
+        <p class="text-muted mt-1">Python Basics with Ananya Rao</p>
+        <p class="text-muted">📅 Tomorrow at 5:00 PM (Online)</p>
+        <a href="pages.html?view=meeting" class="btn btn-sm btn-primary mt-2">Join Video Meeting ➔</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

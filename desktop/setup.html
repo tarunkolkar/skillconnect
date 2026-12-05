@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <title>Connect to SkillConnect</title>
+  <link rel="stylesheet" href="setup.css">
+  <script src="setup.js" defer></script>
+</head>
+<body>
+  <main class="setup-card">
+    <div class="brand-mark" aria-hidden="true">S</div>
+    <p class="eyebrow">WELCOME TO SKILLCONNECT</p>
+    <h1>Open your learning community.</h1>
+    <p class="intro">Enter the website link for your SkillConnect site. You only need to do this once on this computer.</p>
+    <form id="siteForm">
+      <label for="siteUrl">Website link</label>
+      <input id="siteUrl" name="siteUrl" type="url" placeholder="https://your-site.up.railway.app" autocomplete="url" required>
+      <p class="hint">Use the public URL from your hosting provider.</p>
+      <p class="error" id="errorMessage" role="alert" hidden></p>
+      <button type="submit">Continue to SkillConnect <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="note">Your website link is saved on this device. Your sign-in details stay on the SkillConnect website.</p>
+  </main>
+</body>
+</html>

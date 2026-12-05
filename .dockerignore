@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+backend/.env
+backend/node_modules
+frontend/node_modules
+node_modules
+release
+dist
+build
+*.log

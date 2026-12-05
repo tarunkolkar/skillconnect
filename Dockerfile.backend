@@ -1,0 +1,19 @@
+# Use lightweight Node 20 Alpine Linux image
+FROM node:20-alpine
+
+# Set working directory inside container
+WORKDIR /app
+
+# Copy package dependency manifests first to leverage Docker cache layers
+COPY backend/package*.json ./
+
+# Install dependencies inside the container
+RUN npm install
+
+# Copy rest of backend application source code
+COPY backend/ .
+
+# Expose backend port
+EXPOSE 5000
+
+# Command execution is handled by docker-compose (npm run dev)
