@@ -14,6 +14,8 @@ if (page === 'home') import('./pages/home.js');
 if (page === 'dashboard') import('./pages/dashboard.js');
 if (page === 'auth') import('./pages/auth.js');
 if (page === 'directory') import('./pages/directory.js');
+if (page === 'register') import('./pages/register.js');
+if (page === 'password-reset') import('./pages/password-reset.js');
 
 document.body.addEventListener('click', e => {
   if (e.target.matches('[data-logout]')) authStore.logout();

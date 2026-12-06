@@ -27,9 +27,9 @@
             <a href="/register.html?mode=teach" class="btn btn-outline btn-lg"><i data-lucide="presentation"></i> I Want to Teach</a>
           </div>
           <div class="hero-trust">
-            <div class="stat"><strong>2,450+</strong> Active Members</div>
-            <div class="stat"><strong>1,200+</strong> Skills Shared</div>
-            <div class="stat"><strong>5,800+</strong> Sessions Completed</div>
+            <div class="stat"><strong data-home-stat="totalUsers">—</strong> Active Members</div>
+            <div class="stat"><strong data-home-stat="totalSkills">—</strong> Skills Shared</div>
+            <div class="stat"><strong data-home-stat="completedSessions">—</strong> Sessions Completed</div>
           </div>
         </div>
         <div class="hero-visual">
@@ -75,6 +75,41 @@
       <div class="container">
         <header class="section-head"><h2>Popular Skill Categories</h2><a href="/pages.html?view=explore" class="text-link">View All <i data-lucide="chevron-right"></i></a></header>
         <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <section class="section bg-muted">
+      <div class="container">
+        <header class="section-head"><h2>Featured verified teachers</h2><a href="/pages.html?view=teachers" class="text-link">Meet teachers <i data-lucide="chevron-right"></i></a></header>
+        <div class="directory-grid" id="homeTeachers" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section-head"><h2>Available courses</h2><a href="/pages.html?view=explore" class="text-link">Browse courses <i data-lucide="chevron-right"></i></a></header>
+        <div class="directory-grid" id="homeCourses" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section bg-muted">
+      <div class="container">
+        <header class="section-head"><h2>Learn with the community</h2><a href="/pages.html?view=community" class="text-link">Join discussions <i data-lucide="chevron-right"></i></a></header>
+        <div class="directory-grid" id="homeCommunity" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section-head"><h2>Education and employment opportunities</h2><a href="/pages.html?view=opportunities" class="text-link">Explore opportunities <i data-lucide="chevron-right"></i></a></header>
+        <div class="directory-grid" id="homeOpportunities" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section bg-muted">
+      <div class="container">
+        <header class="section-head"><h2>Testimonials</h2></header>
+        <div class="directory-grid" id="homeTestimonials" aria-live="polite"></div>
       </div>
     </section>
 

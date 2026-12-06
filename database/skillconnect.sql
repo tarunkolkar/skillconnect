@@ -19,6 +19,7 @@ CREATE TABLE `users` (
   `status` ENUM('active', 'inactive', 'banned') DEFAULT 'active',
   `email_verified` BOOLEAN DEFAULT FALSE,
   `verification_token` VARCHAR(100) NULL,
+  `verification_token_expires` DATETIME NULL,
   `reset_token` VARCHAR(100) NULL,
   `reset_token_expires` DATETIME NULL,
   `last_login` DATETIME NULL,

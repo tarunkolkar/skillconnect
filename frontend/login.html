@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="auth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,11 +64,12 @@
             <label class="checkbox-wrapper">
               <input type="checkbox" name="remember"> Remember me
             </label>
-            <a href="pages.html?view=forgot-password" class="text-link">Forgot password?</a>
+            <a href="/forgot-password.html" class="text-link">Forgot password?</a>
           </div>
 
           <!-- Submit Button -->
           <button type="submit" class="btn btn-primary btn-block btn-lg">Login ➔</button>
+          <p id="loginStatus" class="form-status" role="status" aria-live="polite"></p>
         </form>
 
         <!-- Footer Switch to Register -->

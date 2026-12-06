@@ -47,6 +47,28 @@ docker compose up --build
 
 Open [http://localhost:3000](http://localhost:3000). The default local database credentials are for development only; change them before exposing a deployment to the internet.
 
+### Learning and teacher verification data
+
+The base schema is `database/skillconnect.sql`. Existing installations must apply the additive learning and verification migration before deploying the matching backend:
+
+```powershell
+mysql --host=<database-host> --user=<database-user> --password skillconnect < database/migrations/001-learning-and-verification.sql
+```
+
+Teacher evidence is stored privately in the database and is available only to its owner and authorized administrators. Uploaded qualifications are not automatically considered genuine; an administrator must review and approve a teacher application. Back up the database regularly because it contains uploaded verification files.
+
+To grant administrator access, create a regular user first, then promote that account deliberately using its email address:
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'admin@example.com';
+INSERT INTO admin_users (user_id, permissions)
+SELECT id, JSON_ARRAY('users.manage', 'listings.moderate', 'analytics.view')
+FROM users WHERE email = 'admin@example.com'
+ON DUPLICATE KEY UPDATE permissions = VALUES(permissions);
+```
+
+Email verification links require `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, and `CLIENT_URL`. Registration remains available if SMTP is not configured, but the API reports that verification email delivery is unavailable. Use an SMTP app password or provider credential; never commit real credentials.
+
 ## Deploy on Railway
 
 The root `Dockerfile` packages the Node API and frontend into one web service. `railway.json` configures `/api/health` as its deployment health check.
@@ -67,8 +89,9 @@ The root `Dockerfile` packages the Node API and frontend into one web service. `
    - `JWT_REFRESH_EXPIRES_IN` = `30d`
    - `NODE_ENV` = `production`
    - `CLIENT_URL` = the public HTTPS domain generated for the web service
-5. Import `database/skillconnect.sql` into the Railway MySQL service using Railway's database connection details. Do not expose database credentials in frontend files or commit them to the repository.
-6. Generate a Railway public domain for the web service, then open its `/api/health` URL to verify the API is healthy.
+5. Import `database/skillconnect.sql` into the Railway MySQL service using Railway's database connection details. For an existing installation, also apply `database/migrations/001-learning-and-verification.sql` before deploying the updated backend. Do not expose database credentials in frontend files or commit them to the repository.
+6. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, and `CLIENT_URL` if email verification notifications are required.
+7. Generate a Railway public domain for the web service, then open its `/api/health` URL to verify the API is healthy.
 
 The backend verifies the MySQL TLS certificate against `DB_TLS_CA_B64` and uses `DB_TLS_SERVER_NAME` for server-name verification. The frontend sends API requests to the same origin (`/api`), so the Railway domain serves both the website and API.
 

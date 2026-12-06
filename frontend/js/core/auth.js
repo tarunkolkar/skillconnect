@@ -6,15 +6,23 @@ export const authStore = store({
   user: null,
   isAuthenticated: false,
   isLoading: true,
+  initPromise: null,
 
   async init() {
-    try {
-      const res = await api.get('/auth/me');
-      this.user = res.data.user;
-      this.isAuthenticated = true;
-    } catch (e) {
-      this.user = null; this.isAuthenticated = false;
-    } finally { this.isLoading = false; }
+    if (this.initPromise) return this.initPromise;
+    this.initPromise = (async () => {
+      try {
+        const res = await api.get('/auth/me');
+        this.user = res.data.user;
+        this.isAuthenticated = true;
+      } catch {
+        this.user = null;
+        this.isAuthenticated = false;
+      } finally {
+        this.isLoading = false;
+      }
+    })();
+    return this.initPromise;
   },
 
   async login(email, password) {

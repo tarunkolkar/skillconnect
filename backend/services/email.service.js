@@ -1,65 +1,71 @@
-// backend/server.js
-import 'dotenv/config';
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import cookieParser from 'cookie-parser';
-import rateLimit from 'express-rate-limit';
-import { createServer } from 'http';
-import { Server } from 'socket.io';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import nodemailer from 'nodemailer';
 
-import db from './config/db.js'; // Initialize Pool
-import authRoutes from './modules/auth/auth.routes.js';
-// import listingRoutes from './modules/listings/listings.routes.js'; // Phase 2
-// import requestRoutes from './modules/requests/requests.routes.js'; // Phase 2
+const getTransport = () => {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const password = process.env.SMTP_PASS;
+  if (!host || !user || !password) return null;
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const app = express();
-const httpServer = createServer(app);
+  return nodemailer.createTransport({
+    host,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: process.env.SMTP_SECURE === 'true',
+    auth: { user, pass: password }
+  });
+};
 
-// Socket.IO Setup (Phase 4)
-export const io = new Server(httpServer, {
-  cors: { origin: process.env.CLIENT_URL, credentials: true }
-});
+export const sendVerificationEmail = async (email, token) => {
+  const transport = getTransport();
+  if (!transport) return { sent: false, reason: 'not_configured' };
 
-io.on('connection', (socket) => {
-  console.log('Socket connected:', socket.id);
-  socket.on('joinRoom', (userId) => socket.join(`user_${userId}`));
-  socket.on('disconnect', () => console.log('Socket disconnected:', socket.id));
-});
+  const verificationUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/api/auth/verify-email/${encodeURIComponent(token)}`;
+  await transport.sendMail({
+    from: process.env.EMAIL_FROM || process.env.SMTP_USER,
+    to: email,
+    subject: 'Verify your SkillConnect email',
+    text: `Confirm your email address by opening this link: ${verificationUrl}`,
+    html: `<p>Welcome to SkillConnect.</p><p><a href="${verificationUrl}">Verify your email address</a></p><p>If you did not create this account, you can ignore this message.</p>`
+  });
+  return { sent: true };
+};
 
-// Middlewares
-app.use(helmet({ crossOriginResourcePolicy: false }));
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
-app.use(express.json({ limit: '10kb' }));
-app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
-app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // Serve uploads
+export const sendTeacherDecisionEmail = async (email, fullName, status, notes) => {
+  const transport = getTransport();
+  if (!transport) return { sent: false, reason: 'not_configured' };
 
-// Rate Limiting
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 200, message: 'Too many requests' });
-app.use('/api/', limiter);
-const authLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 10, message: 'Too many auth attempts' });
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
+  const decision = status === 'approved'
+    ? 'Your teacher application has been approved.'
+    : status === 'rejected'
+      ? 'Your teacher application was not approved.'
+      : 'The review team needs additional information for your teacher application.';
+  const dashboardUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/dashboard.html?view=verification`;
+  const safeName = String(fullName || 'SkillConnect member').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[character]));
+  const safeNotes = String(notes || '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[character]));
+  await transport.sendMail({
+    from: process.env.EMAIL_FROM || process.env.SMTP_USER,
+    to: email,
+    subject: 'SkillConnect teacher application update',
+    text: `${decision}${notes ? ` Review note: ${notes}` : ''} View your application: ${dashboardUrl}`,
+    html: `<p>Hello ${safeName},</p><p>${decision}</p>${safeNotes ? `<p>Review note: ${safeNotes}</p>` : ''}<p><a href="${dashboardUrl}">View your application</a></p>`
+  });
+  return { sent: true };
+};
 
-// Routes
-app.get('/api/health', (req, res) => res.json({ status: 'ok', timestamp: new Date() }));
-app.use('/api/auth', authRoutes);
-// app.use('/api/listings', listingRoutes);
-// app.use('/api/requests', requestRoutes);
+export const sendPasswordResetEmail = async (email, token) => {
+  const transport = getTransport();
+  if (!transport) return { sent: false, reason: 'not_configured' };
 
-// 404 Handler
-app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found' }));
-
-// Global Error Handler
-app.use((err, req, res, next) => {
-  console.error('💥 Error:', err.stack);
-  if (err.name === 'UnauthorizedError') return res.status(401).json({ success: false, message: 'Invalid Token' });
-  res.status(500).json({ success: false, message: 'Internal Server Error' });
-});
-
-const PORT = process.env.PORT || 5000;
-httpServer.listen(PORT, () => console.log(`🚀 Server running on port ${PORT} (${process.env.NODE_ENV})`));
+  const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/reset-password.html?token=${encodeURIComponent(token)}`;
+  await transport.sendMail({
+    from: process.env.EMAIL_FROM || process.env.SMTP_USER,
+    to: email,
+    subject: 'Reset your SkillConnect password',
+    text: `Reset your password using this one-time link: ${resetUrl}. The link expires in one hour.`,
+    html: `<p>A password reset was requested for your SkillConnect account.</p><p><a href="${resetUrl}">Reset your password</a></p><p>This one-time link expires in one hour. If you did not request a reset, ignore this email.</p>`
+  });
+  return { sent: true };
+};

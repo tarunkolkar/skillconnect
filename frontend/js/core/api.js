@@ -34,7 +34,7 @@ class ApiClient {
         // Try Refresh Token automatically
         const refreshed = await this.refreshToken();
         if (refreshed) return this.request(endpoint, options); // Retry once
-        else { authStore.logout(); window.location.href = '/login.html'; }
+        else window.location.href = '/login.html';
       }
       throw err;
     }

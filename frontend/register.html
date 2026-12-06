@@ -1,46 +1,312 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="register">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a SkillConnect account to learn, teach, or do both.">
   <title>Register | SkillConnect</title>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/registration.css">
 </head>
-<body id="auth">
+<body id="auth" class="register-page">
   <div data-component="navbar"></div>
 
   <main class="auth-page">
     <div class="auth-container">
       <div class="auth-card">
         <div class="auth-header">
-          <h1>Create Your Account</h1>
-          <p>Join the community of learners & teachers</p>
+          <p class="eyebrow">Join SkillConnect</p>
+          <h1 id="registerTitle">Learn, teach, and grow together.</h1>
+          <p id="registerSubtitle">Choose how you would like to take part. You can update your skills later.</p>
         </div>
 
-        <!-- Form submission handles backend registration and steps to dashboard.html -->
-        <form id="registerForm" class="auth-form">
-          <div class="form-group">
-            <label class="form-label" for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" class="form-input" required placeholder="John Doe">
-          </div>
+        <section class="signup-context" id="signupContext" aria-live="polite" hidden>
+          <span class="signup-context-label" id="signupContextLabel"></span>
+          <h2 id="signupContextTitle"></h2>
+          <p id="signupContextDescription"></p>
+        </section>
 
-          <div class="form-group">
-            <label class="form-label" for="email">Email Address</label>
-            <input type="email" id="email" name="email" class="form-input" required placeholder="you@example.com">
-          </div>
+        <form id="registerForm" class="registration-form" enctype="multipart/form-data">
+          <fieldset class="role-picker">
+            <legend>What would you like to do on SkillConnect?</legend>
+            <div class="role-choice-grid">
+              <label class="role-choice">
+                <input type="radio" name="accountType" value="learn" required>
+                <span class="role-choice-card">
+                  <strong>I want to learn</strong>
+                  <span>Find a teacher, build skills, and track your progress.</span>
+                </span>
+              </label>
+              <label class="role-choice">
+                <input type="radio" name="accountType" value="teach">
+                <span class="role-choice-card">
+                  <strong>I want to teach</strong>
+                  <span>Share your experience after your evidence is reviewed.</span>
+                </span>
+              </label>
+              <label class="role-choice">
+                <input type="radio" name="accountType" value="both">
+                <span class="role-choice-card">
+                  <strong>I want to do both</strong>
+                  <span>Start learning now and apply to teach.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
 
-          <div class="form-group">
-            <label class="form-label" for="password">Password</label>
-            <input type="password" id="password" name="password" class="form-input" required placeholder="••••••••">
-          </div>
+          <section class="form-section">
+            <div class="form-section-heading">
+              <span class="form-step">01</span>
+              <div><h2>Your account</h2><p>Use an email address you can access.</p></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="fullName">Full name</label>
+                <input class="form-input" id="fullName" name="fullName" autocomplete="name" minlength="2" maxlength="100" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email address</label>
+                <input class="form-input" id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone number</label>
+                <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="location">Location</label>
+                <input class="form-input" id="location" name="location" autocomplete="address-level2" maxlength="100" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="education">Education qualification</label>
+                <input class="form-input" id="education" name="education" maxlength="150" placeholder="Optional if not applicable">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-input" id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+                <small class="form-hint">At least 8 characters, including an uppercase letter and a number.</small>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirm password</label>
+                <input class="form-input" id="confirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+              </div>
+            </div>
+          </section>
 
-          <!-- NEXT STEP BUTTON: Submits form, saves session, and takes user to dashboard.html -->
-          <button type="submit" class="btn btn-primary btn-block btn-lg">Complete Registration ➔</button>
+          <fieldset class="form-section role-fields" id="learnerFields" disabled hidden>
+            <div class="form-section-heading">
+              <span class="form-step">02</span>
+              <div><h2>Your learning plan</h2><p>Help us find learning opportunities that suit you.</p></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="age">Age</label>
+                <input class="form-input" id="age" name="age" type="number" min="13" max="120" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="learningLevel">Current skill level</label>
+                <select class="form-input" id="learningLevel" name="learningLevel">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="learningMethod">Preferred learning method</label>
+                <select class="form-input" id="learningMethod" name="learningMethod">
+                  <option value="online">Online</option>
+                  <option value="offline">Offline</option>
+                  <option value="both" selected>Both</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="learningHours">Available hours per week</label>
+                <input class="form-input" id="learningHours" name="learningHours" type="number" min="0" max="168" step="0.5" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="learningLanguage">Preferred language</label>
+                <input class="form-input" id="learningLanguage" name="learningLanguage" maxlength="80" required>
+              </div>
+              <div class="form-group form-span">
+                <span class="form-label">Skills you want to learn</span>
+                <div class="skill-picker" data-skill-picker="learner">
+                  <div class="skill-entry">
+                    <select class="form-input skill-category" aria-label="Skill category"></select>
+                    <input class="form-input skill-name" list="skillSuggestions" maxlength="150" placeholder="Choose or add a skill">
+                    <button class="btn btn-secondary skill-add" type="button">Add skill</button>
+                  </div>
+                  <div class="skill-tags" aria-live="polite"></div>
+                </div>
+              </div>
+              <div class="form-group form-span">
+                <label class="form-label" for="learningGoals">Learning goals</label>
+                <textarea class="form-input" id="learningGoals" name="learningGoals" rows="3" maxlength="2000" required placeholder="What would you like to be able to do?"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section role-fields" id="teacherFields" disabled hidden>
+            <div class="form-section-heading">
+              <span class="form-step">03</span>
+              <div><h2>Teacher application</h2><p>Applications are reviewed by a person. Certificates are not treated as automatically verified.</p></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group form-span">
+                <label class="form-label" for="profilePicture">Profile picture <span class="optional">(optional)</span></label>
+                <input class="form-input" id="profilePicture" name="profilePicture" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+              </div>
+              <div class="form-group form-span">
+                <span class="form-label">Skills you want to teach</span>
+                <div class="skill-picker" data-skill-picker="teacher">
+                  <div class="skill-entry">
+                    <select class="form-input skill-category" aria-label="Skill category"></select>
+                    <input class="form-input skill-name" list="skillSuggestions" maxlength="150" placeholder="Choose or add a skill">
+                    <button class="btn btn-secondary skill-add" type="button">Add skill</button>
+                  </div>
+                  <div class="skill-tags" aria-live="polite"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="courseOrTraining">Course or training completed</label>
+                <input class="form-input" id="courseOrTraining" name="courseOrTraining" maxlength="200">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="trainingInstitution">Training institution</label>
+                <input class="form-input" id="trainingInstitution" name="trainingInstitution" maxlength="200">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="courseCompletedOn">Course completion date</label>
+                <input class="form-input" id="courseCompletedOn" name="courseCompletedOn" type="date">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="experienceYears">Years of experience</label>
+                <input class="form-input" id="experienceYears" name="experienceYears" type="number" min="0" max="80" step="1" value="0" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="teacherLevel">Current skill level</label>
+                <select class="form-input" id="teacherLevel" name="teacherLevel">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                  <option value="expert">Expert</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="teachingMethod">Preferred teaching method</label>
+                <select class="form-input" id="teachingMethod" name="teachingMethod">
+                  <option value="online">Online</option>
+                  <option value="offline">Offline</option>
+                  <option value="both">Both</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="teachingHours">Available teaching hours per week</label>
+                <input class="form-input" id="teachingHours" name="teachingHours" type="number" min="0" max="168" step="0.5" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="languages">Languages you know</label>
+                <input class="form-input" id="languages" name="languages" maxlength="300" required placeholder="English, Hindi">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="feeType">Expected teaching fee</label>
+                <select class="form-input" id="feeType" name="feeType">
+                  <option value="free">Free</option>
+                  <option value="paid">Paid</option>
+                </select>
+              </div>
+              <div class="form-group" id="feeAmountGroup" hidden>
+                <label class="form-label" for="feeAmount">Fee amount</label>
+                <input class="form-input" id="feeAmount" name="feeAmount" type="number" min="0" step="0.01">
+              </div>
+              <div class="form-group form-span">
+                <label class="form-label" for="teachingReason">Why would you like to teach?</label>
+                <textarea class="form-input" id="teachingReason" name="teachingReason" rows="3" maxlength="2000" required></textarea>
+              </div>
+              <div class="form-group form-span">
+                <label class="form-label" for="topics">Topics you can teach</label>
+                <input class="form-input" id="topics" name="topics" maxlength="500" required placeholder="Foundations, practical projects, interview practice">
+              </div>
+              <div class="form-group form-span">
+                <div class="form-section-heading evidence-heading">
+                  <div><h3>Qualifications and supporting evidence</h3><p>Upload certificates or other proof. You may instead share a portfolio or request a practical assessment.</p></div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="addEvidence">Add a document</button>
+                </div>
+                <div id="evidenceList" class="evidence-list"></div>
+                <template id="evidenceTemplate">
+                  <div class="evidence-card">
+                    <div class="evidence-card-heading">
+                      <strong>Supporting document</strong>
+                      <button type="button" class="text-button remove-evidence">Remove</button>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label class="form-label">Evidence type</label>
+                        <select class="form-input evidence-type">
+                          <option value="certificate">Course certificate</option>
+                          <option value="training">Training certificate</option>
+                          <option value="education">Education certificate</option>
+                          <option value="work_experience">Work experience</option>
+                          <option value="portfolio">Project portfolio</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Course or document name</label>
+                        <input class="form-input evidence-course" maxlength="200">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Issuing institution</label>
+                        <input class="form-input evidence-issuer" maxlength="200">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Certificate ID <span class="optional">(if available)</span></label>
+                        <input class="form-input evidence-id" maxlength="120">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Completion date</label>
+                        <input class="form-input evidence-date" type="date">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Issuer verification URL <span class="optional">(if available)</span></label>
+                        <input class="form-input evidence-url" type="url" maxlength="500" placeholder="https://">
+                      </div>
+                      <div class="form-group form-span">
+                        <label class="form-label">Document (PDF, JPG, or PNG; max 8 MB)</label>
+                        <input class="form-input evidence-file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                      </div>
+                    </div>
+                  </div>
+                </template>
+                <div class="form-grid alternative-evidence">
+                  <div class="form-group">
+                    <label class="form-label" for="portfolioUrl">Portfolio website <span class="optional">(optional)</span></label>
+                    <input class="form-input" id="portfolioUrl" type="url" maxlength="500" placeholder="https://">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="githubUrl">GitHub profile or project <span class="optional">(optional)</span></label>
+                    <input class="form-input" id="githubUrl" type="url" maxlength="500" placeholder="https://github.com/">
+                  </div>
+                  <div class="form-group form-span">
+                    <label class="form-label" for="demonstrationUrl">Skill demonstration video or work evidence <span class="optional">(optional)</span></label>
+                    <input class="form-input" id="demonstrationUrl" type="url" maxlength="500" placeholder="https://">
+                  </div>
+                </div>
+                <label class="assessment-choice">
+                  <input id="manualAssessment" type="checkbox">
+                  <span>I do not have formal documents and would like a practical skill assessment or manual review.</span>
+                </label>
+                <p class="verification-disclaimer">A verified profile means submitted qualifications or evidence were reviewed. It does not guarantee every teaching claim.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <datalist id="skillSuggestions"></datalist>
+          <p class="form-status" id="registerStatus" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerSubmit">Create my account</button>
         </form>
 
-        <p class="auth-footer mt-2">Already have an account? <a href="login.html">Login here</a></p>
+        <p class="auth-footer mt-2">Already have an account? <a href="login.html">Log in</a></p>
       </div>
     </div>
   </main>

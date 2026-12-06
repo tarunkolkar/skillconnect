@@ -17,12 +17,19 @@ export const protect = async (req, res, next) => {
     return res.status(401).json({ success: false, message: 'Not authorized, no token' });
   }
 
+  let decoded;
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    
-    // Attach user to request (exclude password)
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
+    if (error.name === 'TokenExpiredError') {
+      return res.status(401).json({ success: false, message: 'Token expired', code: 'TOKEN_EXPIRED' });
+    }
+    return res.status(401).json({ success: false, message: 'Not authorized, token invalid' });
+  }
+
+  try {
     const [rows] = await pool.execute(
-      'SELECT id, uuid, full_name, email, role, profile_image, status FROM users WHERE id = ? AND status = "active"',
+      'SELECT id, uuid, full_name, email, role, profile_image, location, status FROM users WHERE id = ? AND status = "active"',
       [decoded.id]
     );
 
@@ -31,12 +38,10 @@ export const protect = async (req, res, next) => {
     }
 
     req.user = rows[0];
-    next();
   } catch (error) {
-    console.error('Auth Error:', error.name);
-    if (error.name === 'TokenExpiredError') return res.status(401).json({ success: false, message: 'Token expired', code: 'TOKEN_EXPIRED' });
-    return res.status(401).json({ success: false, message: 'Not authorized, token invalid' });
+    return next(error);
   }
+  next();
 };
 
 // Role Based Access Control

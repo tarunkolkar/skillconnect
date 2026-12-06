@@ -13,6 +13,7 @@ import { fileURLToPath } from 'url';
 // Import database connection pool and route modules
 import db from './config/db.js';
 import authRoutes from './modules/auth/auth.routes.js';
+import platformRoutes from './modules/platform/platform.routes.js';
 // import listingRoutes from './modules/listings/listing.routes.js'; // Phase 2
 
 // Resolve directory paths for ES Modules
@@ -108,6 +109,8 @@ const authLimiter = rateLimit({
 });
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
+app.use('/api/auth/forgot-password', authLimiter);
+app.use('/api/auth/reset-password', authLimiter);
 
 // ==========================================
 // API ROUTES
@@ -124,6 +127,7 @@ app.get('/api/health', (req, res) => {
 
 // Authentication routes (/api/auth/register, /api/auth/login, etc.)
 app.use('/api/auth', authRoutes);
+app.use('/api/platform', platformRoutes);
 
 // Skill Listings & Marketplace routes (Phase 2)
 // app.use('/api/listings', listingRoutes);
@@ -144,7 +148,7 @@ app.use((req, res, next) => {
 app.use((err, req, res, next) => {
   console.error('💥 Server Error Stack:', err.stack);
 
-  const statusCode = err.statusCode || 500;
+  const statusCode = err.statusCode || err.status || 500;
   const message = err.message || 'Internal Server Error';
 
   res.status(statusCode).json({

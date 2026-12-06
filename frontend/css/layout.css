@@ -116,7 +116,7 @@
 .directory-hero h1 { max-width: 15ch; font-size: clamp(2.5rem, 6vw, 4rem); }
 .directory-intro { max-width: 62ch; margin-top: 1rem; color: var(--text-muted); font-size: 1.05rem; }
 .directory-content { padding-top: 2.5rem; padding-bottom: 5rem; }
-.directory-search { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(150px, .55fr) minmax(140px, .45fr) auto; gap: .75rem; padding: 1rem; border: 1px solid var(--border); border-radius: 18px; background: white; box-shadow: var(--shadow); }
+.directory-search { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(150px, .7fr) minmax(130px, .55fr) minmax(130px, .65fr) auto; gap: .75rem; padding: 1rem; border: 1px solid var(--border); border-radius: 18px; background: white; box-shadow: var(--shadow); }
 .search-input { display: flex; align-items: center; gap: .625rem; padding-left: .5rem; color: var(--text-muted); }
 .nav-mobile[hidden] { display: none; }
 .search-input input { min-width: 0; border: 0; box-shadow: none; }
@@ -143,6 +143,17 @@
 .empty-state { padding: 3rem 1rem; text-align: center; }
 .empty-state p { margin: .5rem 0 1.25rem; color: var(--text-muted); }
 .empty-icon { display: block; margin-bottom: .5rem; color: var(--primary); font-size: 2rem; }
+.button-link { padding: .25rem 0; border: 0; background: transparent; color: var(--primary); cursor: pointer; font: inherit; font-size: .82rem; font-weight: 700; }
+.directory-request-form { display: grid; gap: .45rem; margin-top: .75rem; }
+.directory-request-form[hidden] { display: none; }
+.community-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.community-composer { display: grid; gap: .55rem; margin-bottom: 1.5rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 16px; background: white; }
+.community-composer h2 { margin-bottom: .3rem; font-size: 1.15rem; }
+.post-comments { display: grid; gap: .6rem; margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--border); }
+.post-comments[hidden] { display: none; }
+.post-comment { padding: .6rem; border-radius: 8px; background: var(--bg-muted); font-size: .85rem; line-height: 1.5; }
+.post-comment-form { display: flex; align-items: center; gap: .5rem; }
+.post-comment-form .form-input { flex: 1; min-width: 0; }
 
 /* Shared navigation and dashboard polish */
 .header { box-shadow: 0 2px 12px rgba(30, 60, 45, .035); }

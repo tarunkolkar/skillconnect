@@ -1,0 +1,62 @@
+.register-page .auth-page {
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(198, 231, 211, .52), transparent 28rem),
+    #f7faf8;
+}
+
+.register-page .auth-container { max-width: 900px; }
+.register-page .auth-card { padding: clamp(1.25rem, 4vw, 2.75rem); }
+.register-page .auth-header { max-width: 620px; margin: 0 auto 2rem; }
+.register-page .auth-header .eyebrow { margin-bottom: .6rem; }
+.register-page .auth-header h1 { font-size: clamp(1.75rem, 4vw, 2.45rem); }
+.register-page .auth-header > p:last-child { margin-top: .75rem; color: var(--text-muted); }
+.registration-form { display: grid; gap: 1.25rem; }
+.registration-form fieldset { min-width: 0; border: 0; }
+.role-picker legend { margin-bottom: .75rem; font-weight: 700; }
+.role-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.role-choice { display: block; cursor: pointer; }
+.role-choice > input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.role-choice-card { display: flex; height: 100%; min-height: 120px; flex-direction: column; gap: .5rem; padding: 1rem; border: 1px solid var(--border); border-radius: 14px; background: white; transition: .2s ease; }
+.role-choice-card strong { color: var(--text); }
+.role-choice-card span { color: var(--text-muted); font-size: .82rem; line-height: 1.5; }
+.role-choice > input:checked + .role-choice-card { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 12%, transparent); }
+.role-choice > input:focus-visible + .role-choice-card { outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 2px; }
+.form-section { padding: 1.25rem; border: 1px solid var(--border); border-radius: 16px; background: white; }
+.form-section[hidden] { display: none; }
+.form-section-heading { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.form-section-heading h2 { font-size: 1.15rem; }
+.form-section-heading p { margin-top: .2rem; color: var(--text-muted); font-size: .83rem; line-height: 1.5; }
+.form-step { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--primary-light); color: var(--primary); font-size: .75rem; font-weight: 800; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.form-group { min-width: 0; }
+.form-group .form-label { display: block; margin-bottom: .4rem; font-size: .85rem; font-weight: 650; }
+.form-group .form-input { width: 100%; min-width: 0; }
+.form-span { grid-column: 1 / -1; }
+.form-hint, .optional { color: var(--text-muted); font-size: .76rem; font-weight: 400; }
+.skill-entry { display: grid; grid-template-columns: minmax(140px, .75fr) minmax(160px, 1fr) auto; gap: .5rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+.skill-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .55rem; border-radius: 999px; background: var(--primary-light); color: var(--primary); font-size: .78rem; font-weight: 600; }
+.skill-tag button { display: grid; width: 18px; height: 18px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.evidence-heading { align-items: flex-start; justify-content: space-between; }
+.evidence-heading h3 { font-size: 1rem; }
+.evidence-list { display: grid; gap: .75rem; }
+.evidence-card { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: #fbfdfb; }
+.evidence-card-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: .85rem; font-size: .85rem; }
+.text-button { padding: .35rem .5rem; border: 0; background: transparent; color: var(--error); cursor: pointer; font: inherit; font-size: .8rem; }
+.alternative-evidence { margin-top: 1rem; }
+.assessment-choice { display: flex; align-items: flex-start; gap: .65rem; margin-top: 1rem; color: var(--text); font-size: .85rem; line-height: 1.5; }
+.assessment-choice input { flex: 0 0 auto; margin-top: .2rem; accent-color: var(--primary); }
+.verification-disclaimer { margin-top: .75rem; padding: .75rem; border-radius: 10px; background: #f3f6f7; color: var(--text-muted); font-size: .78rem; line-height: 1.5; }
+.form-status { min-height: 1.25rem; color: var(--error); font-size: .875rem; }
+.form-status[data-state="success"] { color: var(--primary); }
+
+@media (max-width: 680px) {
+  .role-choice-grid { grid-template-columns: 1fr; }
+  .role-choice-card { min-height: auto; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-span { grid-column: auto; }
+  .skill-entry { grid-template-columns: 1fr 1fr; }
+  .skill-entry .skill-name { grid-column: 1 / -1; grid-row: 2; }
+  .skill-entry .skill-add { grid-column: 2; grid-row: 1; }
+}

@@ -183,6 +183,31 @@
 
 .auth-container { width: 100%; max-width: 440px; }
 
+.register-page .auth-card { animation: register-enter .55s cubic-bezier(.2, .75, .25, 1) both; }
+.signup-context {
+  margin: -0.5rem 0 1.5rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid #d6e9dc;
+  border-radius: var(--radius, 12px);
+  background: linear-gradient(135deg, #f3faf5, #eaf5ef);
+  animation: register-context-enter .45s .12s ease both;
+}
+.signup-context-label { color: var(--primary); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.signup-context h2 { margin-top: .3rem; font-size: 1rem; }
+.signup-context p { margin-top: .35rem; color: var(--text-muted); font-size: .8rem; line-height: 1.5; }
+@keyframes register-enter {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes register-context-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .register-page .auth-card,
+  .register-page .signup-context { animation: none; }
+}
+
 .auth-card {
   background: var(--white);
   border: 1px solid var(--border);
