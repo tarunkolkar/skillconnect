@@ -21,6 +21,9 @@ const frontendPath = path.resolve(__dirname, '../frontend');
 
 // Initialize Express App and HTTP Server
 const app = express();
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
 const httpServer = createServer(app);
 
 // Initialize Socket.io (for real-time chat and notifications in Phase 4)
